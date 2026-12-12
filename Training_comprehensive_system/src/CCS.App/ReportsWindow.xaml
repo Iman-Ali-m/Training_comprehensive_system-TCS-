@@ -1,0 +1,214 @@
+<Window x:Class="CCS.App.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:controls="clr-namespace:CCS.App.Controls"
+        Title="گزارش‌گیری جامع" Height="768" Width="1024" WindowStartupLocation="CenterOwner"
+        WindowStyle="None" ResizeMode="CanResize" FlowDirection="RightToLeft" Background="#F5F6FA" StateChanged="Window_StateChanged">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+    <Border BorderBrush="#D0D3DC" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Background="#FFFFFF" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" FlowDirection="LeftToRight">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                    <Image Source="icon.png" Width="24" Height="24" Margin="0,0,8,0"/>
+                    <TextBlock Text="گزارش‌گیری جامع" Foreground="#2C3E50" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Content="—" Width="45" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Minimize_Click"/>
+                    <Button x:Name="MaximizeBtn" Content="□" Width="45" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Maximize_Click"/>
+                    <Button Content="×" Width="45" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+            <TabControl Grid.Row="1" Background="White" BorderBrush="#D0D3DC" Margin="10">
+                
+                <TabItem Header="خروجی مدارک (ZIP)">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock Text="حالت خروجی" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="ZipSingleRadio" Content="یک نفر" GroupName="ZipMode" IsChecked="True" Margin="0,0,20,0" Checked="ZipMode_Checked"/>
+                                <RadioButton x:Name="ZipGroupRadio" Content="گروهی (بر اساس نوع پرونده)" GroupName="ZipMode" Margin="0,0,20,0" Checked="ZipMode_Checked"/>
+                                <RadioButton x:Name="ZipAllRadio" Content="همه" GroupName="ZipMode" Checked="ZipMode_Checked"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" x:Name="ZipSearchPanel" Margin="0,0,0,10">
+                            <TextBlock Text="انتخاب یک نفر" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="نام"/><TextBox x:Name="ZipFirstName" Width="120" Height="30"/></StackPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="نام خانوادگی"/><TextBox x:Name="ZipLastName" Width="120" Height="30"/></StackPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="نام پدر"/><TextBox x:Name="ZipFatherName" Width="120" Height="30"/></StackPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="شماره ملی"/><TextBox x:Name="ZipNationalCode" Width="150" Height="30" FlowDirection="LeftToRight"/></StackPanel>
+                                <Button Content="جستجو" Height="30" Width="100" Margin="0,16,0,0" Background="#1F6FEB" Foreground="White" BorderThickness="0" Cursor="Hand" Click="ZipSearch_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" x:Name="ZipGroupPanel" Visibility="Collapsed" Margin="0,0,0,10">
+                            <TextBlock Text="انتخاب نوع پرونده" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <StackPanel Orientation="Horizontal">
+                                <ComboBox x:Name="ZipFileTypeCombo" Height="30" Width="300" Margin="0,0,10,5"/>
+                                <Button Content="جستجو" Height="30" Width="100" Margin="0,0,0,2" Background="#1F6FEB" Foreground="White" BorderThickness="0" Cursor="Hand" Click="ZipGroupSearch_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <DataGrid Grid.Row="3" x:Name="ZipGrid" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="35" Background="White" BorderBrush="#D0D3DC" BorderThickness="1">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="انتخاب" Width="60">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Focusable="False" Click="ZipCheckBox_Click" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="نام" Binding="{Binding Coach.FirstName}" Width="*"/>
+                                <DataGridTextColumn Header="نام خانوادگی" Binding="{Binding Coach.LastName}" Width="*"/>
+                                <DataGridTextColumn Header="نام پدر" Binding="{Binding Coach.FatherName}" Width="*"/>
+                                <DataGridTextColumn Header="شماره ملی" Binding="{Binding Coach.NationalCode}" Width="*"/>
+                                <DataGridTextColumn Header="نوع پرونده" Binding="{Binding FileTypePersian}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,0">
+                            <Button Content="خروجی ZIP" Height="36" Width="150" Background="#1F6FEB" Foreground="White" BorderThickness="0" Cursor="Hand" Click="ExportZip_Click"/>
+                            <TextBlock x:Name="ZipError" Foreground="#C50F1F" VerticalAlignment="Center" Margin="15,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="خروجی رزومه">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock Text="حالت خروجی" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="ResumeSingleRadio" Content="یک نفر" GroupName="ResumeMode" IsChecked="True" Margin="0,0,20,0" Checked="ResumeMode_Checked"/>
+                                <RadioButton x:Name="ResumeGroupRadio" Content="گروهی (بر اساس نوع پرونده)" GroupName="ResumeMode" Margin="0,0,20,0" Checked="ResumeMode_Checked"/>
+                                <RadioButton x:Name="ResumeAllRadio" Content="همه" GroupName="ResumeMode" Checked="ResumeMode_Checked"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                            <TextBlock Text="فرمت خروجی" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="ResumeExcelRadio" Content="اکسل" GroupName="ResumeFormat" IsChecked="True" Margin="0,0,20,0"/>
+                                <RadioButton x:Name="ResumePdfRadio" Content="پی‌دی‌اف" GroupName="ResumeFormat"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" x:Name="ResumeSearchPanel" Margin="0,0,0,10">
+                            <TextBlock Text="انتخاب یک نفر" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="نام"/><TextBox x:Name="ResumeFirstName" Width="120" Height="30"/></StackPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="نام خانوادگی"/><TextBox x:Name="ResumeLastName" Width="120" Height="30"/></StackPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="نام پدر"/><TextBox x:Name="ResumeFatherName" Width="120" Height="30"/></StackPanel>
+                                <StackPanel Margin="0,0,10,0"><TextBlock Text="شماره ملی"/><TextBox x:Name="ResumeNationalCode" Width="150" Height="30" FlowDirection="LeftToRight"/></StackPanel>
+                                <Button Content="جستجو" Height="30" Width="100" Margin="0,15,0,0" Background="#1F6FEB" Foreground="White" BorderThickness="0" Cursor="Hand" Click="ResumeSearch_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Row="3" x:Name="ResumeGroupPanel" Visibility="Collapsed" Margin="0,0,0,10">
+                            <TextBlock Text="انتخاب نوع پرونده" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <StackPanel Orientation="Horizontal">
+                                <ComboBox x:Name="ResumeFileTypeCombo" Height="30" Width="300" Margin="0,0,10,0"/>
+                                <Button Content="جستجو" Height="30" Width="100" Background="#1F6FEB" Foreground="White" BorderThickness="0" Cursor="Hand" Click="ResumeGroupSearch_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <DataGrid Grid.Row="4" x:Name="ResumeGrid" AutoGenerateColumns="False" IsReadOnly="True" RowHeight="35" Background="White" BorderBrush="#D0D3DC" BorderThickness="1">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="انتخاب" Width="60">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Focusable="False" Click="ResumeCheckBox_Click" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="نام" Binding="{Binding Coach.FirstName}" Width="*"/>
+                                <DataGridTextColumn Header="نام خانوادگی" Binding="{Binding Coach.LastName}" Width="*"/>
+                                <DataGridTextColumn Header="نام پدر" Binding="{Binding Coach.FatherName}" Width="*"/>
+                                <DataGridTextColumn Header="شماره ملی" Binding="{Binding Coach.NationalCode}" Width="*"/>
+                                <DataGridTextColumn Header="نوع پرونده" Binding="{Binding FileTypePersian}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,0">
+                            <Button Content="خروجی" Height="36" Width="150" Background="#1F6FEB" Foreground="White" BorderThickness="0" Cursor="Hand" Click="ExportResume_Click"/>
+                            <TextBlock x:Name="ResumeError" Foreground="#C50F1F" VerticalAlignment="Center" Margin="15,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="خروجی آموزش شطرنج">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="بازه زمانی آموزش شطرنج" FontSize="16" FontWeight="SemiBold" Foreground="#1F6FEB" Margin="0,0,0,15"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="از تاریخ" Margin="0,0,0,5"/>
+                                <controls:ShamsiDatePicker x:Name="ChessStartDate" Height="30"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                <TextBlock Text="تا تاریخ" Margin="0,0,0,5"/>
+                                <controls:ShamsiDatePicker x:Name="ChessEndDate" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="فرمت خروجی" Margin="0,15,0,5"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="ChessExcelRadio" Content="اکسل" GroupName="ChessFormat" IsChecked="True" Margin="0,0,20,0"/>
+                            <RadioButton x:Name="ChessPdfRadio" Content="پی‌دی‌اف" GroupName="ChessFormat"/>
+                        </StackPanel>
+                        <Button Content="ایجاد خروجی" Height="40" Width="150" HorizontalAlignment="Left" Margin="0,25,0,0" Background="#1F6FEB" Foreground="White" BorderThickness="0" Cursor="Hand" Click="ExportChess_Click"/>
+                        <TextBlock x:Name="ChessError" Foreground="#C50F1F" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </TabItem>
+
+                <TabItem Header="خروجی پرداخت‌ها">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="بازه زمانی پرداخت‌ها" FontSize="16" FontWeight="SemiBold" Foreground="#1F6FEB" Margin="0,0,0,15"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="از تاریخ" Margin="0,0,0,5"/>
+                                <controls:ShamsiDatePicker x:Name="PayStartDate" Height="30"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                <TextBlock Text="تا تاریخ" Margin="0,0,0,5"/>
+                                <controls:ShamsiDatePicker x:Name="PayEndDate" Height="30"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="فرمت خروجی" Margin="0,15,0,5"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="PayExcelRadio" Content="اکسل" GroupName="PayFormat" IsChecked="True" Margin="0,0,20,0"/>
+                            <RadioButton x:Name="PayPdfRadio" Content="پی‌دی‌اف" GroupName="PayFormat"/>
+                        </StackPanel>
+                        <Button Content="ایجاد خروجی" Height="40" Width="150" HorizontalAlignment="Left" Margin="0,25,0,0" Background="#1F6FEB" Foreground="White" BorderThickness="0" Cursor="Hand" Click="ExportPayments_Click"/>
+                        <TextBlock x:Name="PayError" Foreground="#C50F1F" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Border>
+</Window>

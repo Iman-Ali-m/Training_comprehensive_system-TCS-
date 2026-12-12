@@ -1,0 +1,70 @@
+<Window x:Class="CCS.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="تنظیمات سامانه" Height="450" Width="550"
+        WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize" FlowDirection="RightToLeft" StateChanged="Window_StateChanged" Background="#F5F6FA">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+    <Border BorderBrush="#D0D3DC" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Background="#FFFFFF" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" FlowDirection="LeftToRight">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                    <Image Source="icon.png" Width="24" Height="24" Margin="0,0,8,0"/>
+                    <TextBlock Text="تنظیمات سامانه" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#2C3E50"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="—" Width="40" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Minimize_Click"/>
+                    <Button x:Name="MaximizeBtn" Content="□" Width="40" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Maximize_Click"/>
+                    <Button Content="×" Width="40" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Row="1" Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="پشتیبان‌گیری خودکار" FontSize="16" FontWeight="SemiBold" Foreground="#2C3E50" Margin="0,0,0,10"/>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+                    <TextBlock Text="بازه زمانی (روز):" VerticalAlignment="Center" FontSize="13" Margin="0,0,10,0"/>
+                    <TextBox x:Name="IntervalBox" Width="80" Height="30" FlowDirection="LeftToRight" VerticalContentAlignment="Center"/>
+                </StackPanel>
+                
+                <TextBlock Grid.Row="2" Text="مسیر فایل‌های لاگ و پشتیبان" FontSize="16" FontWeight="SemiBold" Foreground="#2C3E50" Margin="0,10,0,10"/>
+                <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,15">
+                    <Button Content="باز کردن پوشه لاگ‌ها" Width="150" Height="30" Margin="0,0,10,0" Background="#E8EBF2" Foreground="#2C3E50" BorderThickness="0" Cursor="Hand" Click="OpenLogsButton_Click"/>
+                    <Button Content="باز کردن پوشه پشتیبان‌ها" Width="150" Height="30" Background="#E8EBF2" Foreground="#2C3E50" BorderThickness="0" Cursor="Hand" Click="OpenBackupsButton_Click"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="4" Text="اطلاعات طراح و پشتیبان" FontSize="16" FontWeight="SemiBold" Foreground="#2C3E50" Margin="0,10,0,10"/>
+                <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,0,0,15">
+                    <TextBlock Text="نام طراح:" VerticalAlignment="Center" FontSize="13" Margin="0,0,10,0"/>
+                    <TextBox x:Name="DesignerNameBox" Width="150" Height="30" Margin="0,0,20,0" VerticalContentAlignment="Center"/>
+                    <TextBlock Text="شماره تماس:" VerticalAlignment="Center" FontSize="13" Margin="0,0,10,0"/>
+                    <TextBox x:Name="SupportPhoneBox" Width="150" Height="30" FlowDirection="LeftToRight" VerticalContentAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,15,0,0">
+                    <Button Content="ذخیره تنظیمات" Width="120" Height="36" Background="#1F6FEB" Foreground="White" BorderThickness="0" FontSize="14" Cursor="Hand" Click="SaveButton_Click"/>
+                    <TextBlock x:Name="ErrorText" Foreground="#C50F1F" FontSize="12" VerticalAlignment="Center" Margin="15,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

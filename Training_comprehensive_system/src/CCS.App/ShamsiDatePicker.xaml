@@ -1,0 +1,12 @@
+<UserControl x:Class="CCS.App.Controls.ShamsiDatePicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Height="30">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="30"/>
+        </Grid.ColumnDefinitions>
+        <TextBox x:Name="DateTextBox" IsReadOnly="True" VerticalContentAlignment="Center" Padding="5,0" FlowDirection="LeftToRight" BorderBrush="#D0D3DC"/>
+        <Button Grid.Column="1" Content="📅" Click="OpenCalendar_Click" Background="#E8EBF2" BorderBrush="#D0D3DC" BorderThickness="0,1,1,1" Cursor="Hand"/>
+    </Grid>
+</UserControl>

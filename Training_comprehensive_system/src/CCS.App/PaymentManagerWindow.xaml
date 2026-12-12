@@ -1,0 +1,145 @@
+<Window x:Class="CCS.App.PaymentManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:controls="clr-namespace:CCS.App.Controls"
+        Title="مدیریت پرداخت‌ها" Height="700" Width="1200"
+        WindowStartupLocation="CenterOwner" WindowStyle="None" ResizeMode="CanResize" FlowDirection="RightToLeft" StateChanged="Window_StateChanged" Background="#F5F6FA">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+    <Border BorderBrush="#D0D3DC" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Background="#FFFFFF" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" FlowDirection="LeftToRight">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                    <Image Source="icon.png" Width="20" Height="20" Margin="0,0,5,0"/>
+                    <TextBlock Text="مدیریت پرداخت‌ها" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#2C3E50"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Content="—" Width="45" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Minimize_Click"/>
+                    <Button x:Name="MaximizeBtn" Content="□" Width="45" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Maximize_Click"/>
+                    <Button Content="×" Width="45" Height="40" Background="Transparent" BorderThickness="0" Cursor="Hand" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Row="1" Margin="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="200"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <WrapPanel Grid.Row="0" Margin="0,0,0,10" VerticalAlignment="Bottom">
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="نام" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBox x:Name="FirstNameBox" Width="120" Height="30"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="نام خانوادگی" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBox x:Name="LastNameBox" Width="120" Height="30"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="شماره ملی" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBox x:Name="NationalCodeBox" Width="150" Height="30" FlowDirection="LeftToRight"/>
+                    </StackPanel>
+                    <Button Content="جستجو" Height="30" Width="100" Margin="0,20,0,4" Background="#1F6FEB" Foreground="White" BorderThickness="0" Cursor="Hand" Click="SearchButton_Click"/>
+                </WrapPanel>
+
+                <DataGrid Grid.Row="1" x:Name="CoachesGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="CoachesGrid_SelectionChanged" Margin="0,0,0,10">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="نام" Binding="{Binding FirstName}" Width="*"/>
+                        <DataGridTextColumn Header="نام خانوادگی" Binding="{Binding LastName}" Width="*"/>
+                        <DataGridTextColumn Header="شماره ملی" Binding="{Binding NationalCode}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.Row="2" Text="اطلاعات پرداخت مربی انتخاب شده" FontWeight="Bold" Foreground="#1F6FEB" Margin="0,10,0,10"/>
+                
+                <Grid Grid.Row="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+                        <StackPanel Margin="4" Width="120">
+                            <TextBlock Text="موضوع"/>
+                            <TextBox x:Name="PaySubjectBox" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="120">
+                            <TextBlock Text="تاریخ"/>
+                            <controls:ShamsiDatePicker x:Name="PayDatePicker" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="80">
+                            <TextBlock Text="ساعت شروع"/>
+                            <TextBox x:Name="PayStartBox" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="80">
+                            <TextBlock Text="ساعت پایان"/>
+                            <TextBox x:Name="PayEndBox" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="120">
+                            <TextBlock Text="مکان"/>
+                            <TextBox x:Name="PayLocationBox" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="70">
+                            <TextBlock Text="تعداد روز"/>
+                            <TextBox x:Name="PayDaysBox" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="70">
+                            <TextBlock Text="تعداد کلاس"/>
+                            <TextBox x:Name="PayClassesBox" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="120">
+                            <TextBlock Text="مبلغ پرداختی"/>
+                            <TextBox x:Name="PayPaidBox" Height="30" TextChanged="FormatAmount"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="120">
+                            <TextBlock Text="مبلغ برگشتی"/>
+                            <TextBox x:Name="PayReturnedBox" Height="30" TextChanged="FormatAmount"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="120">
+                            <TextBlock Text="تاریخ پرداخت"/>
+                            <controls:ShamsiDatePicker x:Name="PayPaidDatePicker" Height="30"/>
+                        </StackPanel>
+                        <StackPanel Margin="4" Width="120">
+                            <TextBlock Text="عکس رسید"/>
+                            <Button Content="انتخاب فایل" Height="30" Click="PickFileBtn_Click"/>
+                            <TextBlock x:Name="FilePathText" FontSize="10"/>
+                        </StackPanel>
+                        <Button Content="افزودن" Height="30" Width="100" Margin="4,5,0,0" Background="#27AE60" Foreground="White" BorderThickness="0" Cursor="Hand" Click="AddPaymentBtn_Click"/>
+                    </WrapPanel>
+                    
+                    <DataGrid Grid.Row="1" x:Name="PaymentsGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="موضوع" Binding="{Binding Subject}" Width="*"/>
+                            <DataGridTextColumn Header="تاریخ" Binding="{Binding PaymentDate}" Width="*"/>
+                            <DataGridTextColumn Header="شروع" Binding="{Binding StartTime}" Width="*"/>
+                            <DataGridTextColumn Header="پایان" Binding="{Binding EndTime}" Width="*"/>
+                            <DataGridTextColumn Header="مکان" Binding="{Binding Location}" Width="*"/>
+                            <DataGridTextColumn Header="روز" Binding="{Binding DaysCount}" Width="*"/>
+                            <DataGridTextColumn Header="کلاس" Binding="{Binding ClassesCount}" Width="*"/>
+                            <DataGridTextColumn Header="مبلغ پرداختی" Binding="{Binding PaidAmount}" Width="*"/>
+                            <DataGridTextColumn Header="مبلغ برگشتی" Binding="{Binding ReturnedAmount}" Width="*"/>
+                            <DataGridTextColumn Header="تاریخ پرداخت" Binding="{Binding PaidDate}" Width="*"/>
+                            <DataGridTemplateColumn Header="حذف" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="حذف" Width="60" Height="24" Background="#E81123" Foreground="White" BorderThickness="0" Cursor="Hand" Click="DeletePaymentBtn_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
